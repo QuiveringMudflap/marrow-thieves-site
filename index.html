@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🩸 THE MARROW THIEVES ⚡ HOLOGRAPHIC CHAOS EDITION 🌲🦌✨</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: 'Comic Sans MS', 'Georgia', serif;
+    background: #1a1410;
+    color: #f4ead5;
+    min-height: 100vh;
+    cursor: crosshair;
+    transition: filter 0.5s;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: linear-gradient(45deg, #ff006e, #fb5607, #ffbe0b, #8338ec, #3a86ff, #06ffa5, #ff006e);
+    background-size: 400% 400%;
+    animation: discoShift 8s ease infinite;
+    opacity: 0.18;
+    z-index: -2;
+    pointer-events: none;
+  }
+  @keyframes discoShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* TICKERS */
+  .ticker {
+    position: fixed; top: 0; left: 0;
+    width: 100%; padding: 8px 0;
+    background: #ff006e; color: #fff;
+    overflow: hidden;
+    z-index: 999;
+    font-weight: bold;
+    border-bottom: 4px dashed #ffbe0b;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .ticker-inner {
+    display: inline-block; white-space: nowrap;
+    animation: tickerScroll 40s linear infinite;
+    font-size: 1.1em;
+  }
+  @keyframes tickerScroll {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+  .ticker.bottom { top: auto; bottom: 0; background: #3a86ff; border-bottom: none; border-top: 4px dotted #06ffa5; }
+  .ticker.bottom .ticker-inner { animation-direction: reverse; animation-duration: 35s; }
+
+  /* SLIDES (centered, leave room for widgets) */
+  .slide {
+    position: relative;
+    min-height: 100vh;
+    padding: 80px 20px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: slideIn 0.6s ease-out;
+    z-index: 1;
+  }
+  .slide.active { display: flex; }
+  .slide-content {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  body.no-widgets .slide-content { max-width: 1100px; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: scale(0.95) rotate(-1deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  h1 {
+    font-size: 4.5em;
+    color: #ffbe0b;
+    margin-bottom: 0.3em;
+    letter-spacing: 2px;
+    text-shadow: 4px 4px 0 #ff006e, 8px 8px 0 #3a86ff, 12px 12px 20px rgba(0,0,0,0.6);
+    animation: wobble 2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes wobble { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  h2 {
+    font-size: 2.6em;
+    color: #06ffa5;
+    margin-bottom: 0.6em;
+    border-bottom: 4px solid #ff006e;
+    padding-bottom: 0.2em;
+    text-shadow: 3px 3px 0 #8338ec;
+    display: inline-block;
+    animation: glitch 3s infinite;
+  }
+  @keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-3px, 2px); text-shadow: 3px 3px 0 #ff006e, -3px -3px 0 #06ffa5; }
+    94% { transform: translate(3px, -2px); }
+    96% { transform: translate(-2px, 1px); }
+  }
+  h3 { font-size: 1.5em; color: #ffbe0b; margin: 0.5em 0; text-shadow: 2px 2px 0 #ff006e; }
+  p, li {
+    font-size: 1.25em; line-height: 1.65;
+    color: #f4ead5; margin-bottom: 0.6em;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  }
+  ul { padding-left: 1.5em; }
+  li::marker { color: #ff006e; font-size: 1.4em; }
+  .subtitle { font-size: 1.6em; color: #06ffa5; font-style: italic; text-shadow: 2px 2px 0 #ff006e; }
+  .author { font-size: 1.8em; color: #ffbe0b; margin-top: 1em; animation: bounce 1.5s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+  .quote {
+    font-style: italic;
+    font-size: 1.5em;
+    color: #ffbe0b;
+    border-left: 6px solid #ff006e;
+    border-right: 6px solid #06ffa5;
+    padding: 16px 24px;
+    margin: 20px 0;
+    background: rgba(131, 56, 236, 0.3);
+    border-radius: 16px;
+    transform: rotate(-1deg);
+    transition: transform 0.3s;
+    box-shadow: 6px 6px 0 #3a86ff;
+  }
+  .quote:hover { transform: rotate(1deg) scale(1.03); }
+  .quote-attr { display: block; margin-top: 10px; font-size: 0.7em; color: #06ffa5; }
+
+  /* NAV */
+  .nav {
+    position: fixed;
+    bottom: 50px; right: 30px;
+    display: flex; gap: 8px;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(0,0,0,0.7);
+    padding: 10px 14px;
+    border-radius: 30px;
+    border: 3px dashed #ffbe0b;
+    flex-wrap: wrap;
+    max-width: 340px;
+  }
+  .nav button {
+    background: linear-gradient(135deg, #ff006e, #8338ec);
+    color: #fff;
+    border: 2px solid #ffbe0b;
+    padding: 8px 14px;
+    font-size: 0.9em;
+    cursor: pointer;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+    font-weight: bold;
+    transition: all 0.2s;
+    text-shadow: 1px 1px 0 #000;
+  }
+  .nav button:hover { transform: scale(1.15) rotate(-5deg); background: linear-gradient(135deg, #06ffa5, #ffbe0b); }
+  .counter { color: #ffbe0b; font-size: 0.95em; font-weight: bold; text-shadow: 1px 1px 0 #ff006e; cursor: pointer; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .character {
+    background: rgba(131, 56, 236, 0.35);
+    padding: 16px 22px;
+    border-radius: 12px;
+    border-left: 5px solid #ff006e;
+    border-right: 5px solid #06ffa5;
+    margin-bottom: 12px;
+    transition: transform 0.3s;
+    cursor: pointer;
+    user-select: none;
+  }
+  .character:hover { transform: translateX(20px) rotate(-1deg); background: rgba(255, 0, 110, 0.4); }
+  .character strong { color: #ffbe0b; font-size: 1.1em; text-shadow: 1px 1px 0 #000; }
+
+  .theme-card {
+    background: rgba(58, 134, 255, 0.35);
+    padding: 18px;
+    border-radius: 12px;
+    border: 3px solid #ffbe0b;
+    transition: transform 0.3s;
+  }
+  .theme-card:hover { transform: translateY(-10px) rotate(2deg); }
+  .theme-card h3 { margin-top: 0; }
+  .center { text-align: center; }
+
+  /* PROGRESS */
+  .progress {
+    position: fixed; top: 40px; left: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #ff006e, #ffbe0b, #06ffa5);
+    transition: width 0.3s;
+    z-index: 998;
+    box-shadow: 0 0 12px #ffbe0b;
+  }
+
+  /* FLOATERS */
+  .floater {
+    position: fixed; font-size: 2em;
+    pointer-events: none; z-index: 5;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(720deg); }
+  }
+
+  /* WIDGETS */
+  .widget {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.78);
+    border: 3px solid #ffbe0b;
+    border-radius: 14px;
+    z-index: 200;
+    color: #f4ead5;
+    font-family: 'Comic Sans MS', cursive;
+    box-shadow: 0 0 20px rgba(255, 190, 11, 0.5);
+    width: 200px;
+    transition: all 0.3s;
+  }
+  .widget-head {
+    color: #ff006e;
+    font-size: 0.85em;
+    text-shadow: 1px 1px 0 #000;
+    padding: 8px 12px;
+    cursor: pointer;
+    background: rgba(255,0,110,0.15);
+    border-radius: 11px 11px 0 0;
+    user-select: none;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .widget-head::after { content: "▼"; font-size: 0.8em; transition: transform 0.3s; }
+  .widget.collapsed .widget-head::after { transform: rotate(-90deg); }
+  .widget-body { padding: 10px 12px; transition: all 0.3s; }
+  .widget.collapsed .widget-body { display: none; }
+  body.no-widgets .widget { display: none; }
+
+  .widget-dream    { top: 90px;   left: 10px; }
+  .widget-clicker  { top: 230px;  left: 10px; text-align: center; }
+  .widget-spinner  { top: 390px;  left: 10px; text-align: center; }
+  .widget-stats    { bottom: 130px; left: 10px; }
+  .widget-8ball    { top: 90px;   right: 10px; width: 210px; text-align: center; }
+  .widget-soundboard { top: 280px; right: 10px; width: 210px; }
+  .widget-mole     { bottom: 130px; right: 10px; width: 210px; text-align: center; }
+
+  .dream-bar {
+    background: #2d1f15;
+    border-radius: 10px;
+    height: 22px;
+    overflow: hidden;
+    border: 2px solid #06ffa5;
+  }
+  .dream-fill {
+    height: 100%;
+    width: 73%;
+    background: linear-gradient(90deg, #ff006e, #ffbe0b, #06ffa5);
+    animation: dreamPulse 2s ease-in-out infinite;
+    transition: width 0.4s;
+  }
+  @keyframes dreamPulse {
+    0%,100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+
+  .widget-clicker button, .widget-stats button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #8338ec, #ff006e);
+    color: #fff;
+    border: 3px solid #ffbe0b;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+    margin-top: 6px;
+  }
+  .widget-clicker button:active { transform: scale(0.9); }
+  .click-count { font-size: 1.5em; color: #06ffa5; margin: 4px 0; }
+
+  .ball {
+    width: 75px; height: 75px;
+    background: radial-gradient(circle at 30% 30%, #555, #000);
+    border-radius: 50%; margin: 8px auto;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 2em; font-weight: bold;
+    transition: transform 0.3s;
+  }
+  .ball:hover { transform: rotate(20deg) scale(1.1); }
+  .ball:active { animation: shake 0.5s; }
+  @keyframes shake {
+    0%,100% { transform: rotate(0); }
+    20% { transform: rotate(-30deg); }
+    50% { transform: rotate(25deg); }
+    80% { transform: rotate(-15deg); }
+  }
+  .ball-answer { font-size: 0.85em; color: #ffbe0b; min-height: 38px; }
+
+  .soundboard { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .soundboard button {
+    padding: 8px;
+    background: linear-gradient(135deg, #3a86ff, #06ffa5);
+    color: #000;
+    border: 2px solid #ffbe0b;
+    border-radius: 8px;
+    cursor: pointer; font-weight: bold;
+    font-family: inherit;
+    transition: transform 0.1s;
+  }
+  .soundboard button:hover { transform: scale(1.1); }
+
+  .wheel {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    margin: 6px auto;
+    background: conic-gradient(#ff006e 0 60deg, #ffbe0b 60deg 120deg, #06ffa5 120deg 180deg, #3a86ff 180deg 240deg, #8338ec 240deg 300deg, #fb5607 300deg 360deg);
+    border: 4px solid #ffbe0b;
+    cursor: pointer;
+    transition: transform 4s cubic-bezier(.2,.8,.2,1);
+    position: relative;
+  }
+  .wheel::after {
+    content: "▼";
+    position: absolute; top: -20px; left: 50%;
+    transform: translateX(-50%);
+    color: #ffbe0b; font-size: 1.4em;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .wheel-result { font-size: 0.85em; color: #06ffa5; min-height: 28px; margin-top: 4px; }
+
+  .mole-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 6px; }
+  .mole-hole {
+    aspect-ratio: 1;
+    background: #2d1f15;
+    border: 2px solid #5a3a25;
+    border-radius: 50%;
+    cursor: pointer; font-size: 1.4em;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.1s;
+  }
+  .mole-hole.up { background: #8338ec; }
+  .mole-hole:hover { background: #ff006e; }
+
+  /* SPARKLES + BOOMS */
+  .sparkle {
+    position: fixed; pointer-events: none;
+    font-size: 1.4em; z-index: 9999;
+    animation: sparkleFade 1s forwards;
+  }
+  @keyframes sparkleFade {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(2) translateY(-30px); }
+  }
+  .boom {
+    position: fixed; pointer-events: none;
+    z-index: 9998; font-size: 2em;
+    animation: boomOut 0.8s forwards;
+  }
+  @keyframes boomOut {
+    0% { opacity: 1; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(3) rotate(360deg); }
+  }
+
+  /* CURSOR PET */
+  .pet {
+    position: fixed;
+    font-size: 2em;
+    pointer-events: none;
+    z-index: 9995;
+    transition: transform 0.5s ease-out, left 0.3s ease-out, top 0.3s ease-out;
+  }
+
+  .deco {
+    position: absolute; font-size: 4em;
+    opacity: 0.3;
+    animation: spin 10s linear infinite;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .konami {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(45deg, #ff006e, #ffbe0b, #06ffa5, #3a86ff, #8338ec);
+    background-size: 400% 400%;
+    animation: holoBg 3s linear infinite;
+    color: #fff;
+    padding: 40px 50px;
+    font-size: 2.4em;
+    border-radius: 24px;
+    z-index: 10000;
+    border: 6px dashed #fff;
+    text-align: center;
+    transition: transform 0.6s ease-out;
+    text-shadow: 3px 3px 0 #000;
+    box-shadow: 0 0 60px rgba(255,255,255,0.6);
+  }
+  .konami.show { transform: translate(-50%, -50%) scale(1) rotate(720deg); }
+
+  .clickme {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #ff006e, #ffbe0b);
+    color: #000;
+    border: 3px solid #06ffa5;
+    border-radius: 25px;
+    cursor: pointer; font-weight: bold;
+    margin: 6px; font-family: inherit;
+    animation: pulse 1.2s ease-in-out infinite;
+    text-shadow: 1px 1px 0 #fff;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,0,110,0.7); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 15px rgba(255,0,110,0); }
+  }
+
+  .rainbow {
+    background: linear-gradient(90deg, #ff006e, #ffbe0b, #06ffa5, #3a86ff, #8338ec, #ff006e);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbowMove 3s linear infinite;
+  }
+  @keyframes rainbowMove { to { background-position: 200% center; } }
+  .tilt-left { transform: rotate(-3deg); }
+  .tilt-right { transform: rotate(3deg); }
+
+  .strobe {
+    position: fixed; inset: 0;
+    background: #fff; opacity: 0;
+    pointer-events: none; z-index: 9997;
+  }
+  .strobe.flash { animation: strobeFlash 0.3s; }
+  @keyframes strobeFlash {
+    0%,100% { opacity: 0; }
+    50% { opacity: 0.8; }
+  }
+
+  /* ============================================== */
+  /* 🌈 HOLOGRAPHIC MODE — KONAMI UNLOCK 🌈 */
+  /* ============================================== */
+  body.holo {
+    animation: hueRotate 6s linear infinite;
+  }
+  @keyframes hueRotate {
+    to { filter: hue-rotate(360deg); }
+  }
+  body.holo::before {
+    opacity: 0.35;
+    animation-duration: 4s;
+  }
+  /* Holographic foil sweep across the page */
+  body.holo::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 45%,
+      rgba(255, 100, 200, 0.25) 50%,
+      rgba(100, 255, 200, 0.25) 55%,
+      transparent 70%
+    );
+    background-size: 300% 300%;
+    mix-blend-mode: overlay;
+    animation: holoSweep 3s linear infinite;
+    pointer-events: none;
+    z-index: 9996;
+  }
+  @keyframes holoSweep {
+    from { background-position: 200% 0%; }
+    to { background-position: -200% 0%; }
+  }
+  @keyframes holoBg {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  /* Holo text — readable: white core + chromatic outline */
+  body.holo h1, body.holo h2, body.holo h3 {
+    background: linear-gradient(45deg, #ff006e, #ffbe0b, #06ffa5, #3a86ff, #8338ec, #ff006e);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 2px #000;
+    animation: holoBg 2.5s linear infinite, wobble 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.9)) drop-shadow(0 0 20px rgba(255,0,200,0.5));
+    text-shadow: none;
+  }
+  body.holo p, body.holo li {
+    color: #fff;
+    text-shadow:
+      -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000,
+      0 0 8px rgba(255, 0, 200, 0.6),
+      0 0 16px rgba(100, 255, 200, 0.4);
+  }
+  body.holo .quote, body.holo .character, body.holo .theme-card, body.holo .widget {
+    background: rgba(0,0,0,0.5);
+    border-image: linear-gradient(45deg, #ff006e, #ffbe0b, #06ffa5, #3a86ff, #8338ec, #ff006e) 1;
+    box-shadow:
+      0 0 20px rgba(255,0,200,0.4),
+      0 0 40px rgba(0,255,200,0.3),
+      inset 0 0 20px rgba(255,255,255,0.1);
+    animation: holoCardShimmer 2s linear infinite;
+  }
+  @keyframes holoCardShimmer {
+    0%,100% { box-shadow: 0 0 20px rgba(255,0,200,0.5), 0 0 40px rgba(0,255,200,0.3); }
+    50%     { box-shadow: 0 0 30px rgba(0,255,200,0.5), 0 0 50px rgba(255,0,200,0.3); }
+  }
+  body.holo .clickme {
+    animation: pulse 1.2s ease-in-out infinite, holoBg 2s linear infinite;
+    background: linear-gradient(45deg, #ff006e, #ffbe0b, #06ffa5, #3a86ff, #8338ec, #ff006e);
+    background-size: 300% 300%;
+    color: #000;
+    -webkit-text-stroke: 0;
+  }
+  body.holo .rainbow { animation: rainbowMove 1s linear infinite; }
+  body.holo .ticker { background: linear-gradient(90deg, #ff006e, #ffbe0b, #06ffa5, #3a86ff, #8338ec, #ff006e); background-size: 300%; animation: rainbowMove 3s linear infinite; }
+
+  /* Secret slide reveal animation */
+  .secret-slide { display: none; }
+  .secret-slide.revealed { display: flex; }
+
+  /* ============================================== */
+  /* 🐉 CHINESE MODE 🐉 */
+  /* ============================================== */
+  body.cn { font-family: 'Songti SC', 'STSong', 'Microsoft YaHei', 'SimSun', serif; }
+  body.cn h1, body.cn h2, body.cn h3 { letter-spacing: 4px; }
+
+  /* ============================================== */
+  /* 🌧️ MATRIX RAIN 🌧️ */
+  /* ============================================== */
+  .matrix-rain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    overflow: hidden;
+    display: none;
+  }
+  body.matrix .matrix-rain { display: block; }
+  .matrix-col {
+    position: absolute;
+    top: -10vh;
+    font-family: 'Songti SC', monospace;
+    font-size: 1.4em;
+    color: #06ffa5;
+    text-shadow: 0 0 8px #06ffa5, 0 0 16px #06ffa5;
+    writing-mode: vertical-rl;
+    animation: matrixFall linear infinite;
+    opacity: 0.85;
+  }
+  @keyframes matrixFall {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(110vh); }
+  }
+
+  /* ============================================== */
+  /* 🚀 1000-CLICK ASCENSION 🚀 */
+  /* ============================================== */
+  body.ascended {
+    animation: ascend 4s ease-out, hueRotate 2s linear infinite 4s;
+  }
+  @keyframes ascend {
+    0%   { transform: scale(1) rotate(0); filter: blur(0); }
+    25%  { transform: scale(0.5) rotate(180deg); filter: blur(8px) brightness(2); }
+    50%  { transform: scale(1.5) rotate(360deg); filter: blur(0) brightness(3); }
+    75%  { transform: scale(1) rotate(540deg); filter: blur(4px); }
+    100% { transform: scale(1) rotate(720deg); filter: blur(0); }
+  }
+  .ascension-banner {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(45deg, #ff006e, #ffbe0b, #06ffa5, #3a86ff, #8338ec, #ff006e);
+    background-size: 400% 400%;
+    animation: holoBg 2s linear infinite;
+    color: #fff;
+    padding: 50px 70px;
+    font-size: 3em;
+    border-radius: 30px;
+    z-index: 10002;
+    border: 8px double #fff;
+    text-align: center;
+    text-shadow: 4px 4px 0 #000;
+    box-shadow: 0 0 80px rgba(255,255,255,0.9), 0 0 160px rgba(255,0,200,0.6);
+    transition: transform 1.2s cubic-bezier(.5,1.7,.5,1);
+  }
+  .ascension-banner.show { transform: translate(-50%, -50%) scale(1) rotate(1080deg); }
+
+  /* Click counter chip */
+  .click-chip {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    border: 2px solid #ffbe0b;
+    color: #ffbe0b;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive;
+    font-weight: bold;
+    z-index: 997;
+    font-size: 0.95em;
+    text-shadow: 1px 1px 0 #000;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  @media (max-width: 1100px) {
+    .widget { display: none; }
+    .slide-content { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    🩸 BREAKING: DREAMS ARE A LIMITED RESOURCE 🩸 RECRUITERS SPOTTED NEAR THE LAKE 🌲 MIIGWANS WILL TELL STORY AT 8PM 🔥 ROSE SAYS HI 💜 STAY HOPEFUL 🌟 TRY THE KONAMI CODE ↑↑↓↓←→←→BA FOR HOLO MODE 🌈 PRESS H FOR HOLO ✨ PRESS D FOR DISCO 🕺 PRESS C FOR CONFETTI 🎉 PRESS W TO HIDE WIDGETS 🙈 TYPE 'MARROW' 'DREAM' OR 'STORY' FOR SECRETS 🔮 ANISHNAABE PEOPLE ARE MADE OF STORIES ✨ WAB IS NOT TO BE TRIFLED WITH 🦌 MINERVA IS THE TRUTH 🌌 GO NORTH GO NORTH GO NORTH 🧭 BONE MARROW IS NOT A CONDIMENT 🦴 &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<!-- LEFT WIDGETS -->
+<div class="widget widget-dream">
+  <div class="widget-head">🌙 DREAM-O-METER</div>
+  <div class="widget-body">
+    <div class="dream-bar" onclick="boostDream()"><div class="dream-fill" id="dreamFill"></div></div>
+    <p style="font-size: 0.7em; color: #06ffa5; margin-top: 4px; cursor:pointer;" onclick="boostDream()">CLICK TO DREAM HARDER 💭</p>
+  </div>
+</div>
+
+<div class="widget widget-clicker">
+  <div class="widget-head">🔥 STORIES TOLD</div>
+  <div class="widget-body">
+    <div class="click-count" id="clickCount">0</div>
+    <button onclick="tellStory()">📖 TELL STORY</button>
+  </div>
+</div>
+
+<div class="widget widget-spinner">
+  <div class="widget-head">🎡 FATE WHEEL</div>
+  <div class="widget-body">
+    <div class="wheel" id="wheel" onclick="spinWheel()"></div>
+    <div class="wheel-result" id="wheelResult">Click to spin!</div>
+  </div>
+</div>
+
+<div class="widget widget-stats">
+  <div class="widget-head">🦌 FEED THE MOOSE</div>
+  <div class="widget-body">
+    <p style="font-size:0.8em;color:#06ffa5;">Moose fed: <span id="mooseCount">0</span></p>
+    <button onclick="feedMoose()">🌿 FEED 🌿</button>
+  </div>
+</div>
+
+<!-- RIGHT WIDGETS -->
+<div class="widget widget-8ball">
+  <div class="widget-head">🎱 MARROW 8-BALL</div>
+  <div class="widget-body">
+    <div class="ball" onclick="shake8Ball()">8</div>
+    <div class="ball-answer" id="ballAnswer">Ask me anything</div>
+  </div>
+</div>
+
+<div class="widget widget-soundboard">
+  <div class="widget-head">🔊 SOUNDBOARD</div>
+  <div class="widget-body">
+    <div class="soundboard">
+      <button onclick="playTone(220)">🥁 DRUM</button>
+      <button onclick="playTone(440)">🎵 SING</button>
+      <button onclick="playTone(660)">🌬️ WIND</button>
+      <button onclick="playTone(110)">🌲 BUSH</button>
+    </div>
+  </div>
+</div>
+
+<div class="widget widget-mole">
+  <div class="widget-head">🦫 WHACK-A-RECRUITER</div>
+  <div class="widget-body">
+    <p style="font-size: 0.8em; color: #06ffa5;">SCORE: <span id="moleScore">0</span> · STREAK: <span id="moleStreak">0</span></p>
+    <div class="mole-grid" id="moleGrid"></div>
+  </div>
+</div>
+
+<div class="strobe" id="strobe"></div>
+<div class="pet" id="pet">🦌</div>
+<div class="matrix-rain" id="matrixRain"></div>
+<div class="click-chip" id="clickChip" onclick="showClickHelp()">🖱️ <span id="globalClicks">0</span> / 1000 → ASCENSION 🚀</div>
+<div class="ascension-banner" id="ascensionBanner">🌌 1000 CLICKS 🌌<br>骨髓升天 ✨<br>MARROW ASCENSION 🚀</div>
+
+<!-- ============ SLIDES ============ -->
+
+<div class="slide active">
+  <div class="slide-content">
+    <span class="deco" style="top:80px; left:10%;">🌲</span>
+    <span class="deco" style="top:120px; right:10%; animation-duration: 7s;">🦌</span>
+    <span class="deco" style="bottom:100px; left:15%; animation-duration: 12s;">🌙</span>
+    <span class="deco" style="bottom:140px; right:15%; animation-duration: 9s;">⚡</span>
+    <h1 class="center" id="bigTitle" onclick="titleClick()">🩸 THE MARROW THIEVES 🩸</h1>
+    <p class="subtitle center">✨ A NOVEL OF DYSTOPIA, SURVIVAL & INDIGENOUS RESISTANCE ✨</p>
+    <p class="author center rainbow">by Cherie Dimaline 🪶</p>
+    <p class="center" style="margin-top:1.5em; color:#06ffa5; font-size:1.1em;">📚 Published 2017 · Dancing Cat Books 📚</p>
+    <div class="center" style="margin-top:2em;">
+      <button class="clickme" onclick="confetti()">🎉 CONFETTI 🎉</button>
+      <button class="clickme" onclick="discoMode()">🕺 DISCO 💃</button>
+      <button class="clickme" onclick="screamMode()">😱 PANIC 😱</button>
+      <button class="clickme" onclick="holoMode()">✨ HOLO ✨</button>
+    </div>
+    <p class="center" style="margin-top:1em; font-size:0.95em; color:#ffbe0b;">🕹️ Click the title 5 times. Type secret words. Try Konami code. 🕹️</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>📝 About the Author 📝</h2>
+    <p><strong class="rainbow">Cherie Dimaline</strong> is a Métis author from the Georgian Bay Métis Community in Ontario, Canada. 🇨🇦</p>
+    <ul>
+      <li>🎂 Born in 1975; first Indigenous writer to be writer-in-residence at the Toronto Public Library</li>
+      <li>🏆 Winner of the <strong>Governor General's Literary Award</strong> (2017) for this novel</li>
+      <li>🌟 Recipient of the <strong>Kirkus Prize for Young Readers' Literature</strong> (2017)</li>
+      <li>🪶 Her work centers Indigenous voices, oral storytelling traditions, and futurism</li>
+    </ul>
+    <button class="clickme" onclick="randomFact()">💡 RANDOM FACT 💡</button>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>💥 The Premise 💥</h2>
+    <p>In a near-future North America devastated by climate collapse, the world's population has lost the ability to dream — driving most of humanity into madness. 😵‍💫</p>
+    <p style="font-size:1.6em; color:#06ffa5;">Only <strong class="rainbow">Indigenous people</strong> can still dream. 🌙</p>
+    <p>The cure is hidden in their <span class="rainbow">bone marrow</span> — and government "Recruiters" hunt them down to harvest it in revived <strong style="color:#ff006e;">residential schools</strong>. 🚨</p>
+    <div class="quote tilt-left">"The Schools were brought back. Just like that." <span class="quote-attr">— echoes of Miig's Story</span></div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>🗺️ Setting 🗺️</h2>
+    <div class="two-col">
+      <div class="theme-card tilt-left">
+        <h3>🌍 The World</h3>
+        <ul>
+          <li>🌊 Post-climate disaster North America</li>
+          <li>🏙️ Half the continent underwater</li>
+          <li>💀 Cities collapsed; governments failed</li>
+          <li>😱 A "dream plague" sweeps everyone</li>
+        </ul>
+      </div>
+      <div class="theme-card tilt-right">
+        <h3>🧭 The Journey</h3>
+        <ul>
+          <li>🌲 The bush of northern Ontario</li>
+          <li>⬆️ The group travels north for safety</li>
+          <li>🪓 Survival depends on land knowledge</li>
+          <li>🪶 Echoes of forced displacement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>👥 Main Characters 👥</h2>
+    <div class="character" data-quote="'I started counting things that didn't include me.'"><strong>🦊 Frenchie (French)</strong> — 16-year-old Métis narrator. Lost his family to Recruiters; learning to lead and to love.</div>
+    <div class="character" data-quote="'Anishnaabe people, us more than any other, are made of stories.'"><strong>📖 Miigwans (Miig)</strong> — The group's leader and storyteller, keeper of "Story."</div>
+    <div class="character" data-quote="'I don't need you to save me.'"><strong>🌹 Rose</strong> — Strong-willed; refuses to be diminished.</div>
+    <div class="character" data-quote="(Minerva sings in Anishinaabemowin)"><strong>🪶 Minerva</strong> — The Elder. Her language holds a power the schools cannot extract.</div>
+    <div class="character" data-quote="'We were the hopeful kind.'"><strong>🌟 RiRi, Chi-Boy, Slopper, Wab, Zheegwon & Tree</strong> — The found family.</div>
+    <p style="text-align:center; margin-top:1em; color:#06ffa5; font-size:0.95em;">👆 Triple-click a character for a hidden quote 👆</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>📈 Plot Arc 📈</h2>
+    <ul>
+      <li>🏃 <strong>Flight:</strong> Frenchie joins a group fleeing the Recruiters.</li>
+      <li>📖 <strong>Story:</strong> Miig shares the history of how the world fell.</li>
+      <li>💔 <strong>Loss:</strong> The youngest, RiRi, is killed; Minerva is captured.</li>
+      <li>⚡ <strong>Resistance:</strong> Minerva's language breaks a school's machinery — culture as weapon.</li>
+      <li>🤝 <strong>Reunion:</strong> Frenchie reunites with his father and a growing resistance.</li>
+    </ul>
+    <button class="clickme" onclick="spoiler()">⚠️ SPOILER ⚠️</button>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>🎯 Major Themes 🎯</h2>
+    <div class="two-col">
+      <div class="theme-card">
+        <h3>⛓️ Colonial Trauma Echoes</h3>
+        <p>The schools are not invented — they are returned. Dimaline draws a direct line from Canada's residential school system to a speculative future.</p>
+      </div>
+      <div class="theme-card">
+        <h3>📖 Story as Survival</h3>
+        <p>"Coming-to" stories preserve identity. Oral tradition is treated as load-bearing infrastructure.</p>
+      </div>
+      <div class="theme-card">
+        <h3>👨‍👩‍👧‍👦 Found Family</h3>
+        <p>Kinship is chosen and built. The travelling group becomes a new community.</p>
+      </div>
+      <div class="theme-card">
+        <h3>🪶 Language & Land</h3>
+        <p>Anishinaabemowin is more than communication — it is connection to land, ancestors, and power.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>🔮 Symbolism 🔮</h2>
+    <ul>
+      <li>🌙 <strong>Dreams</strong> — Cultural memory, identity, futurity.</li>
+      <li>🦴 <strong>Bone marrow</strong> — Metaphor for cultural extraction.</li>
+      <li>🏚️ <strong>The schools</strong> — Indictment dressed as sci-fi.</li>
+      <li>🌲 <strong>The bush / the North</strong> — Refuge, ancestry, land that knows you.</li>
+      <li>💇 <strong>Braids</strong> — Identity, care, intergenerational bond.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>💬 Notable Quotes 💬</h2>
+    <div class="quote tilt-left">
+      "We needed to remember Story. It was his job to set the memory in perpetuity." 📖
+      <span class="quote-attr">— on Miigwans</span>
+    </div>
+    <div class="quote tilt-right">
+      "Anishnaabe people, us more than any other, are made of stories." 🪶
+      <span class="quote-attr">— Miig</span>
+    </div>
+    <div class="quote tilt-left">
+      "We are the hopeful kind." 🌟
+      <span class="quote-attr">— a quiet refrain of the survivors</span>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>🎨 Genre & Style 🎨</h2>
+    <ul>
+      <li>🚀 <strong>Indigenous Futurism</strong> — reclaiming sci-fi from settler perspectives</li>
+      <li>📚 <strong>YA Dystopia</strong> — accessible without diluting political weight</li>
+      <li>✨ <strong>Lyrical prose</strong> — Dimaline writes with the cadence of oral story</li>
+      <li>📖 <strong>Embedded "Story" interludes</strong> mirror oral history transmission</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-content">
+    <h2>💪 Why It Matters 💪</h2>
+    <ul>
+      <li>🎓 One of the most taught Indigenous-authored novels in Canadian high schools</li>
+      <li>🌍 Reframes dystopia around a community that has <em>already survived</em> apocalypse</li>
+      <li>🔥 Connects climate crisis, colonialism, and cultural genocide as one story</li>
+      <li>📚 Spawned a 2023 sequel: <em>Hunting by Stars</em></li>
+      <li>🎬 Optioned for screen adaptation; widely translated</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slide center" style="justify-content:center;">
+  <div class="slide-content">
+    <span class="deco" style="top:100px; left:10%; font-size:6em;">🌟</span>
+    <span class="deco" style="bottom:100px; right:10%; font-size:6em; animation-duration: 5s;">🪶</span>
+    <h1 style="font-size:3.5em;" class="rainbow center">"WE'RE STILL HERE." 🪶</h1>
+    <p class="subtitle center" style="margin-top:2em;">Miigwetch. Thank you. 🙏</p>
+    <p class="center" style="margin-top:2em; color:#06ffa5; font-size:1.1em;">← → arrows · click stuff · type secret words</p>
+    <div class="center" style="margin-top:2em;">
+      <button class="clickme" onclick="confetti()">🎉 ONE MORE PARTY 🎉</button>
+      <button class="clickme" onclick="showHelp()">❓ ALL EASTER EGGS ❓</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECRET SLIDE 14 — ASCENSION -->
+<div class="slide secret-slide" id="ascensionSlide">
+  <div class="slide-content center">
+    <h2 class="rainbow" style="font-size:3em;">🌌 升天之地 · ASCENSION 🌌</h2>
+    <p style="font-size:1.6em;">你点击了一千次。这是你的奖励。</p>
+    <p>You clicked 1,000 times. This is your reward.</p>
+    <div class="quote">
+      "故事是骨髓。骨髓是故事。"<br>
+      "Story is marrow. Marrow is story."
+      <span class="quote-attr">— granted by the moose council 🦌🦌🦌</span>
+    </div>
+    <p style="color:#06ffa5; font-size:1.3em;">🏆 你已晋升为传奇说书人 🏆</p>
+    <p>YOU ARE NOW A LEGENDARY STORYTELLER</p>
+    <button class="clickme" onclick="confetti(); confetti(); confetti();">🎉 庆祝 · CELEBRATE 🎉</button>
+  </div>
+</div>
+
+<!-- SECRET SLIDE 13 -->
+<div class="slide secret-slide" id="secretSlide">
+  <div class="slide-content">
+    <h2 class="rainbow">🌌 SECRET SLIDE 🌌</h2>
+    <p style="font-size:1.5em;">You found it. The hidden 13th slide. 🪶</p>
+    <div class="quote">
+      "Story is medicine. Story is fire. Story is the marrow itself."
+      <span class="quote-attr">— honorary fake quote in the spirit of the book</span>
+    </div>
+    <p>You typed a magic word, or whacked enough recruiters, or fed enough moose. The point is: you paid attention. 🌟</p>
+    <p style="color:#ffbe0b;">🦌🦌🦌 The moose council recognizes your dedication. 🦌🦌🦌</p>
+    <button class="clickme" onclick="confetti(); confetti();">🎉 CELEBRATE 🎉</button>
+  </div>
+</div>
+
+<div class="ticker bottom">
+  <div class="ticker-inner">
+    🪶 STORY IS THE FOUNDATION 🪶 WE ARE THE HOPEFUL KIND 🌟 LANGUAGE IS RESISTANCE 🗣️ TRY KONAMI ↑↑↓↓←→←→BA 🎮 HUG A TREE TODAY 🌳 RECYCLE YOUR DREAMS 💭 DON'T TRUST THE RECRUITERS 🚨 LISTEN TO YOUR ELDERS 👵 LEARN ANISHINAABEMOWIN 📚 PROTECT THE LAND 🌍 INDIGENOUS FUTURISM ROCKS 🚀 PRESS ? FOR HELP ❓ &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<div class="konami" id="konami">🌈 HOLOGRAPHIC MODE 🌈<br>✨ MAXIMUM CHAOS UNLOCKED ✨</div>
+
+<div class="nav">
+  <span class="counter" id="counter" onclick="counterClick()">1 / 12</span>
+  <button onclick="prev()">⬅️</button>
+  <button onclick="next()">➡️</button>
+  <button onclick="randomSlide()">🎲</button>
+  <button onclick="toggleWidgets()" title="Hide widgets (W)">🙈</button>
+  <button onclick="toggleChinese()" title="中文 mode (X)">中文</button>
+  <button onclick="toggleMatrix()" title="Matrix rain (J)">🌧️</button>
+  <button onclick="showHelp()" title="Help (?)">❓</button>
+</div>
+
+<script>
+/* ============ NAVIGATION ============ */
+const slides = document.querySelectorAll('.slide:not(.secret-slide)');
+const secretSlide = document.getElementById('secretSlide');
+const ascensionSlide = document.getElementById('ascensionSlide');
+let current = 0;
+let secretUnlocked = false;
+let ascensionUnlocked = false;
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+
+function getActiveList() {
+  const list = [...slides];
+  if (secretUnlocked) list.push(secretSlide);
+  if (ascensionUnlocked) list.push(ascensionSlide);
+  return list;
+}
+function show(i) {
+  const list = getActiveList();
+  list.forEach(s => s.classList.remove('active'));
+  current = (i + list.length) % list.length;
+  list[current].classList.add('active');
+  counter.textContent = `${current + 1} / ${list.length}`;
+  progress.style.width = `${((current + 1) / list.length) * 100}%`;
+  window.scrollTo(0, 0);
+}
+function next() { show(current + 1); playTone(523); }
+function prev() { show(current - 1); playTone(392); }
+function randomSlide() { show(Math.floor(Math.random() * getActiveList().length)); confetti(); }
+progress.style.width = `${(1 / slides.length) * 100}%`;
+
+/* ============ SPARKLES + BOOMS + PET ============ */
+const sparkleChars = ['✨','⭐','🌟','💫','✦','🪶','🌙'];
+let lastSparkle = 0;
+let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  const now = Date.now();
+  if (now - lastSparkle < 60) return;
+  lastSparkle = now;
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+  s.style.left = e.clientX + 'px';
+  s.style.top = e.clientY + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+});
+
+/* Pet follows cursor with lag */
+const pet = document.getElementById('pet');
+let petX = 0, petY = 0;
+function animatePet() {
+  petX += (mouseX - petX - 60) * 0.04;
+  petY += (mouseY - petY - 20) * 0.04;
+  pet.style.left = petX + 'px';
+  pet.style.top = petY + 'px';
+  pet.style.transform = `rotate(${(mouseX - petX) > 0 ? '0' : '180'}deg)`;
+  requestAnimationFrame(animatePet);
+}
+animatePet();
+
+const boomChars = ['💥','🔥','⚡','🌟','💫','🪶','🩸','🦴'];
+let globalClicks = 0;
+const clickChipEl = document.getElementById('globalClicks');
+const milestones = {
+  100:  '💯 100 clicks! Warming up.',
+  250:  '🔥 250 clicks! You\'re committed.',
+  500:  '🌟 500 clicks! Halfway to ASCENSION.',
+  750:  '⚡ 750 clicks! The marrow stirs.',
+  900:  '🌌 900 clicks! ALMOST THERE.',
+  990:  '🚨 10 MORE CLICKS UNTIL ASCENSION 🚨'
+};
+document.addEventListener('click', e => {
+  globalClicks++;
+  if (clickChipEl) clickChipEl.textContent = globalClicks;
+  if (milestones[globalClicks]) toast(milestones[globalClicks]);
+  if (globalClicks === 1000) ascend();
+
+  // explosion chars get more chaotic with click count
+  const explosionSize = globalClicks > 500 ? 10 : 6;
+  for (let i = 0; i < explosionSize; i++) {
+    const b = document.createElement('div');
+    b.className = 'boom';
+    b.textContent = globalClicks > 500
+      ? (Math.random() < 0.4 ? cnChars[Math.floor(Math.random()*cnChars.length)] : boomChars[Math.floor(Math.random() * boomChars.length)])
+      : boomChars[Math.floor(Math.random() * boomChars.length)];
+    const angle = (i / explosionSize) * Math.PI * 2;
+    b.style.left = (e.clientX + Math.cos(angle) * 40) + 'px';
+    b.style.top = (e.clientY + Math.sin(angle) * 40) + 'px';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 800);
+  }
+});
+
+const cnChars = ['梦','骨','髓','故','事','北','希','望','原','住','民','森','林','鹿','月','血','火','风','土','水','歌','灵','族','魂','根','光','影','言','咒','族'];
+
+/* ============ FLOATING EMOJIS ============ */
+const floatChars = ['🌲','🦌','🪶','🌙','🩸','📖','🦴','🌟','⚡','🔥','💫','🌌','🏹','🍃'];
+function spawnFloater() {
+  const f = document.createElement('div');
+  f.className = 'floater';
+  f.textContent = floatChars[Math.floor(Math.random() * floatChars.length)];
+  f.style.left = Math.random() * 100 + 'vw';
+  f.style.animationDuration = (8 + Math.random() * 14) + 's';
+  f.style.fontSize = (1.5 + Math.random() * 2.5) + 'em';
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 25000);
+}
+setInterval(spawnFloater, 800);
+for (let i = 0; i < 10; i++) setTimeout(spawnFloater, i * 200);
+
+/* ============ AUDIO ============ */
+let audioCtx, muted = false;
+function playTone(freq) {
+  if (muted) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.value = freq;
+    osc.type = ['sine','square','triangle','sawtooth'][Math.floor(Math.random()*4)];
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.4);
+  } catch(e) {}
+}
+
+/* ============ STORY CLICKER ============ */
+let storyCount = 0;
+const storyEl = document.getElementById('clickCount');
+function tellStory() {
+  storyCount++;
+  storyEl.textContent = storyCount;
+  playTone(330 + storyCount * 10);
+  if (storyCount === 10) toast('🎉 10 stories told! Apprentice storyteller. 📖');
+  if (storyCount === 50) toast('🪶 50 stories! Miig would be proud.');
+  if (storyCount === 100) { toast('👑 100 STORIES! You ARE Story now. 👑'); unlockSecret('100 stories'); }
+}
+
+/* ============ DREAM-O-METER ============ */
+let dreamPower = 73;
+function boostDream() {
+  dreamPower = Math.min(100, dreamPower + 3);
+  document.getElementById('dreamFill').style.width = dreamPower + '%';
+  playTone(600 + dreamPower*4);
+  if (dreamPower >= 100) { toast('💭 MAX DREAM POWER REACHED 💭'); unlockSecret('max dream'); }
+}
+setInterval(() => {
+  dreamPower = Math.max(40, dreamPower - 1);
+  document.getElementById('dreamFill').style.width = dreamPower + '%';
+}, 4000);
+
+/* ============ MOOSE FEEDER ============ */
+let mooseCount = 0;
+function feedMoose() {
+  mooseCount++;
+  document.getElementById('mooseCount').textContent = mooseCount;
+  playTone(150 + Math.random()*100);
+  // Spawn a leaf
+  for (let i = 0; i < 3; i++) {
+    const f = document.createElement('div');
+    f.className = 'boom';
+    f.textContent = '🌿';
+    f.style.left = (Math.random()*200 + 20) + 'px';
+    f.style.top = (window.innerHeight - 200 + Math.random()*100) + 'px';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 800);
+  }
+  if (mooseCount === 25) { toast('🦌 25 moose fed! You are the moose whisperer. 🦌'); unlockSecret('moose'); }
+}
+
+/* ============ 8-BALL ============ */
+const ballAnswers = [
+  "Go north. 🧭","Trust the bush. 🌲","Don't trust Recruiters. 🚨",
+  "Tell Story. 📖","Miigwans says yes.","Minerva would not approve.",
+  "The land remembers. 🪶","Dream harder. 💭","Rose has the answer. 🌹",
+  "Outlook: hopeful. 🌟","Pack your snares. 🪤","Eat the moose. 🦌",
+  "Find your dad. 👨","Listen to your Elders. 👵","Run. Run now. 🏃"
+];
+let ballShakes = 0;
+function shake8Ball() {
+  document.getElementById('ballAnswer').textContent = ballAnswers[Math.floor(Math.random() * ballAnswers.length)];
+  playTone(180);
+  ballShakes++;
+  if (ballShakes === 15) { toast('🎱 You shook the 8-ball 15 times. Touch grass. (Or read.)'); unlockSecret('8ball'); }
+}
+
+/* ============ SPIN WHEEL ============ */
+const wheelOutcomes = [
+  "🌹 You meet Rose!","🚨 Recruiter encounter — RUN!",
+  "📖 Miig tells you Story.","🦌 You catch a moose.",
+  "🪶 Minerva teaches you a word.","🌙 You finally dream."
+];
+let wheelDeg = 0;
+function spinWheel() {
+  wheelDeg += 720 + Math.floor(Math.random() * 720);
+  document.getElementById('wheel').style.transform = `rotate(${wheelDeg}deg)`;
+  playTone(440);
+  setTimeout(() => {
+    document.getElementById('wheelResult').textContent = wheelOutcomes[Math.floor(Math.random() * wheelOutcomes.length)];
+  }, 4000);
+}
+
+/* ============ CONFETTI ============ */
+function confetti() {
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'boom';
+      c.textContent = boomChars[Math.floor(Math.random() * boomChars.length)];
+      c.style.left = (Math.random() * window.innerWidth) + 'px';
+      c.style.top = (Math.random() * window.innerHeight) + 'px';
+      c.style.fontSize = (1 + Math.random() * 3) + 'em';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 800);
+    }, i * 30);
+  }
+  playTone(660);
+}
+
+/* ============ DISCO ============ */
+let discoOn = false, discoInterval;
+function discoMode() {
+  discoOn = !discoOn;
+  if (discoOn) {
+    discoInterval = setInterval(() => {
+      document.getElementById('strobe').classList.add('flash');
+      setTimeout(() => document.getElementById('strobe').classList.remove('flash'), 300);
+      playTone(200 + Math.random() * 600);
+    }, 500);
+    toast('🕺 DISCO ON 💃');
+  } else { clearInterval(discoInterval); toast('💤 Disco off'); }
+}
+
+/* ============ PANIC ============ */
+function screamMode() {
+  for (let i = 0; i < 15; i++) {
+    setTimeout(() => playTone(200 + Math.random() * 1200), i * 80);
+  }
+  document.body.style.animation = 'shake 0.5s 5';
+  setTimeout(() => document.body.style.animation = '', 2500);
+  confetti();
+}
+
+/* ============ SPOILER ============ */
+function spoiler() {
+  toast('⚠️ Minerva sacrifices herself in song — Anishinaabemowin breaks the school. Cultural revival as literal resistance. (Read the book.) 📖', 8000);
+}
+
+/* ============ RANDOM FACT ============ */
+const facts = [
+  "Cherie Dimaline grew up hearing oral stories from her grandmother. 🪶",
+  "The novel was inspired by the residential school system's ongoing legacy. ⛓️",
+  "Dimaline calls Indigenous Futurism a 'reclamation of imagination.' 🚀",
+  "'Marrow Thieves' has been translated into 8+ languages. 🌍",
+  "The 2023 sequel 'Hunting by Stars' continues Frenchie's story. ⭐",
+  "Dimaline runs writing workshops for Indigenous youth. ✍️",
+  "She has stated Story is more powerful than any weapon. 📖"
+];
+function randomFact() { toast('💡 ' + facts[Math.floor(Math.random()*facts.length)], 6000); }
+
+/* ============ WHACK-A-RECRUITER ============ */
+let moleScore = 0, moleStreak = 0;
+const grid = document.getElementById('moleGrid');
+const holes = [];
+for (let i = 0; i < 9; i++) {
+  const h = document.createElement('div');
+  h.className = 'mole-hole';
+  h.onclick = () => {
+    if (h.classList.contains('up')) {
+      moleScore++;
+      moleStreak++;
+      document.getElementById('moleScore').textContent = moleScore;
+      document.getElementById('moleStreak').textContent = moleStreak;
+      h.classList.remove('up');
+      h.textContent = '';
+      playTone(880 + moleStreak*20);
+      if (moleStreak === 10) { toast('🔥 10 STREAK!'); }
+      if (moleScore === 30) { toast('🦫 30 RECRUITERS WHACKED 🦫'); unlockSecret('whack30'); }
+    } else {
+      moleStreak = 0;
+      document.getElementById('moleStreak').textContent = 0;
+    }
+  };
+  grid.appendChild(h);
+  holes.push(h);
+}
+setInterval(() => {
+  const i = Math.floor(Math.random() * 9);
+  if (!holes[i].classList.contains('up')) {
+    holes[i].classList.add('up');
+    holes[i].textContent = Math.random() > 0.3 ? '🚨' : '🦌';
+    setTimeout(() => {
+      holes[i].classList.remove('up');
+      holes[i].textContent = '';
+    }, 1200);
+  }
+}, 900);
+
+/* ============ HOLOGRAPHIC MODE ============ */
+let holoOn = false;
+function holoMode() {
+  holoOn = !holoOn;
+  document.body.classList.toggle('holo', holoOn);
+  if (holoOn) {
+    toast('🌈 HOLOGRAPHIC MODE — RARE FOIL ACTIVATED ✨');
+    confetti();
+    // play ascending shimmer
+    for (let i = 0; i < 8; i++) setTimeout(() => playTone(440 + i*80), i*60);
+  } else {
+    toast('🌑 Holo off');
+  }
+}
+
+/* ============ KONAMI ============ */
+const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let konamiIdx = 0;
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === konamiCode[konamiIdx].toLowerCase()) {
+    konamiIdx++;
+    if (konamiIdx === konamiCode.length) {
+      konamiIdx = 0;
+      const k = document.getElementById('konami');
+      k.classList.add('show');
+      if (!holoOn) holoMode();
+      confetti(); confetti(); confetti();
+      document.body.style.animation = 'wobble 0.3s 10';
+      setTimeout(() => {
+        k.classList.remove('show');
+        document.body.style.animation = '';
+      }, 3500);
+      unlockSecret('konami');
+    }
+  } else { konamiIdx = 0; }
+});
+
+/* ============ KEYBOARD SHORTCUTS ============ */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight' || e.key === ' ') next();
+  else if (e.key === 'ArrowLeft') prev();
+  else if (e.key.toLowerCase() === 'h') holoMode();
+  else if (e.key.toLowerCase() === 'd') discoMode();
+  else if (e.key.toLowerCase() === 'c') confetti();
+  else if (e.key.toLowerCase() === 'p') screamMode();
+  else if (e.key.toLowerCase() === 'w') toggleWidgets();
+  else if (e.key.toLowerCase() === 'm') { muted = !muted; toast(muted ? '🔇 Muted' : '🔊 Sound on'); }
+  else if (e.key === '?') showHelp();
+  else if (e.key.toLowerCase() === 'r') randomSlide();
+});
+
+/* ============ WORD-TYPING EASTER EGGS ============ */
+let typed = '';
+const wordEggs = {
+  'marrow':  () => { toast('🦴 MARROW MODE 🦴'); holoMode(); },
+  'dream':   () => { dreamPower = 100; document.getElementById('dreamFill').style.width = '100%'; toast('💭 DREAM FULL 💭'); confetti(); },
+  'story':   () => { toast('📖 STORY IS POWER 📖', 4000); for (let i = 0; i < 20; i++) setTimeout(()=>tellStory(), i*40); },
+  'north':   () => { toast('🧭 GO NORTH 🧭'); document.body.style.animation = 'wobble 0.5s 6'; setTimeout(()=>document.body.style.animation='',3000); },
+  'hope':    () => { toast('🌟 WE ARE THE HOPEFUL KIND 🌟', 5000); confetti(); confetti(); },
+  'miig':    () => { toast('📖 Miig is telling Story... gather round.', 4000); },
+  'rose':    () => { toast('🌹 Rose says hi 🌹'); for (let i = 0; i < 30; i++) { setTimeout(() => { const f = document.createElement('div'); f.className='floater'; f.textContent='🌹'; f.style.left=Math.random()*100+'vw'; f.style.animationDuration='8s'; document.body.appendChild(f); setTimeout(()=>f.remove(),9000);}, i*100);} },
+  'minerva': () => { toast('🪶 Minerva sings the old language. The schools tremble. 🪶', 6000); },
+  'cherie':  () => { toast('🇨🇦 Cherie Dimaline says hi from Ontario 🇨🇦'); },
+  'secret':  () => { unlockSecret('typed secret'); toast('🌌 You said the magic word.'); }
+};
+document.addEventListener('keydown', e => {
+  if (e.key.length !== 1) return;
+  typed = (typed + e.key.toLowerCase()).slice(-15);
+  for (const word in wordEggs) {
+    if (typed.endsWith(word)) {
+      wordEggs[word]();
+      typed = '';
+      return;
+    }
+  }
+});
+
+/* ============ TRIPLE-CLICK CHARACTER CARDS ============ */
+document.querySelectorAll('.character').forEach(c => {
+  let clicks = 0, timer;
+  c.addEventListener('click', () => {
+    clicks++;
+    clearTimeout(timer);
+    timer = setTimeout(() => clicks = 0, 600);
+    if (clicks === 3) {
+      toast(c.dataset.quote || 'No secret here.', 5000);
+      clicks = 0;
+    }
+  });
+});
+
+/* ============ TITLE CLICK COUNTER ============ */
+let titleClicks = 0;
+function titleClick() {
+  titleClicks++;
+  document.getElementById('bigTitle').style.transform = `scale(${1 + titleClicks*0.05}) rotate(${titleClicks*5}deg)`;
+  playTone(200 + titleClicks*50);
+  if (titleClicks === 5) {
+    toast('🩸 You found the bone marrow inside the title 🩸');
+    unlockSecret('title');
+    confetti();
+    setTimeout(() => { document.getElementById('bigTitle').style.transform = ''; titleClicks = 0; }, 1500);
+  }
+}
+
+/* ============ COUNTER CLICKER ============ */
+let counterClicks = 0;
+function counterClick() {
+  counterClicks++;
+  if (counterClicks === 7) { toast('🎱 Lucky 7! You clicked the counter 7 times.'); unlockSecret('counter'); counterClicks = 0; }
+}
+
+/* ============ SECRET SLIDE ============ */
+function unlockSecret(source) {
+  if (secretUnlocked) return;
+  secretUnlocked = true;
+  secretSlide.classList.add('revealed');
+  toast('🌌 SECRET SLIDE 13 UNLOCKED — navigate to find it 🌌', 6000);
+  // refresh counter
+  counter.textContent = `${current + 1} / ${getActiveList().length}`;
+}
+
+/* ============ WIDGET COLLAPSE ============ */
+document.querySelectorAll('.widget-head').forEach(h => {
+  h.addEventListener('click', () => {
+    h.parentElement.classList.toggle('collapsed');
+    playTone(300);
+  });
+});
+
+/* ============ HIDE ALL WIDGETS ============ */
+function toggleWidgets() {
+  document.body.classList.toggle('no-widgets');
+  toast(document.body.classList.contains('no-widgets') ? '🙈 Widgets hidden (W to show)' : '👁️ Widgets back');
+}
+
+/* ============ TOAST ============ */
+function toast(msg, dur = 3200) {
+  const t = document.createElement('div');
+  t.style.cssText = `
+    position: fixed; bottom: 130px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ff006e, #8338ec);
+    color: #fff; padding: 14px 24px; border-radius: 30px;
+    border: 3px solid #ffbe0b; font-weight: bold; font-family: 'Comic Sans MS', cursive;
+    font-size: 1.1em; z-index: 10001;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    text-shadow: 1px 1px 0 #000;
+    animation: slideIn 0.4s;
+    max-width: 80vw; text-align: center;
+  `;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.4s'; }, dur - 400);
+  setTimeout(() => t.remove(), dur);
+}
+
+/* ============ HELP ============ */
+function showHelp() {
+  toast('🎮 SHORTCUTS: ←/→ slides · H holo · D disco · C confetti · P panic · W hide widgets · M mute · R random · X 中文 · J matrix · ? this · Konami ↑↑↓↓←→←→BA · TYPE: marrow/dream/story/north/hope/miig/rose/minerva/cherie/china/matrix/骨髓/secret · 🚀 CLICK 1000× = ASCENSION', 14000);
+}
+
+/* ============ DRAG TO THROW EMOJIS ============ */
+let dragStart = null;
+document.addEventListener('mousedown', e => { dragStart = {x: e.clientX, y: e.clientY, t: Date.now()}; });
+document.addEventListener('mouseup', e => {
+  if (!dragStart) return;
+  const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+  const dt = Date.now() - dragStart.t;
+  if (dt < 500 && Math.hypot(dx, dy) > 60) {
+    // throw!
+    const f = document.createElement('div');
+    f.className = 'boom';
+    f.textContent = floatChars[Math.floor(Math.random()*floatChars.length)];
+    f.style.left = e.clientX + 'px';
+    f.style.top = e.clientY + 'px';
+    f.style.fontSize = '3em';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 800);
+    playTone(300 + Math.hypot(dx,dy));
+  }
+  dragStart = null;
+});
+
+/* ============ TAB TITLE FLICKER ============ */
+const titles = ['🩸 THE MARROW THIEVES 🩸','✨ DREAM RESPONSIBLY ✨','🌲 GO NORTH 🌲','📖 STORY IS POWER 📖','🪶 WE ARE STILL HERE 🪶','🌌 TRY KONAMI 🌌'];
+setInterval(() => { document.title = titles[Math.floor(Math.random() * titles.length)]; }, 2500);
+
+/* ============ 1000-CLICK ASCENSION ============ */
+function ascend() {
+  if (ascensionUnlocked) return;
+  ascensionUnlocked = true;
+  const banner = document.getElementById('ascensionBanner');
+  banner.classList.add('show');
+  document.body.classList.add('ascended');
+  if (!holoOn) holoMode();
+  if (!matrixOn) toggleMatrix();
+  if (!cnOn) toggleChinese();
+  // Fanfare
+  const notes = [261, 329, 392, 523, 659, 783, 1046, 1318];
+  notes.forEach((n, i) => setTimeout(() => playTone(n), i * 120));
+  // Mega confetti
+  for (let i = 0; i < 8; i++) setTimeout(confetti, i * 200);
+  setTimeout(() => {
+    banner.classList.remove('show');
+    document.body.classList.remove('ascended');
+  }, 6000);
+  counter.textContent = `${current + 1} / ${getActiveList().length}`;
+  toast('🌌 SLIDE 14 UNLOCKED · 升天幻灯片解锁 🌌', 8000);
+}
+
+/* ============ CHINESE MODE ============ */
+const cn = {
+  '🩸 THE MARROW THIEVES 🩸': '🩸 骨髓盗贼 🩸',
+  '✨ A NOVEL OF DYSTOPIA, SURVIVAL & INDIGENOUS RESISTANCE ✨': '✨ 反乌托邦 · 生存 · 原住民抵抗的小说 ✨',
+  'by Cherie Dimaline 🪶': '作者：雪莉·迪马林 🪶',
+  '📚 Published 2017 · Dancing Cat Books 📚': '📚 2017年出版 · 跳舞猫出版社 📚',
+  '🎉 CONFETTI 🎉': '🎉 彩纸 🎉',
+  '🕺 DISCO 💃': '🕺 迪斯科 💃',
+  '😱 PANIC 😱': '😱 恐慌 😱',
+  '✨ HOLO ✨': '✨ 全息 ✨',
+  '📝 About the Author 📝': '📝 关于作者 📝',
+  '💥 The Premise 💥': '💥 故事前提 💥',
+  '🗺️ Setting 🗺️': '🗺️ 背景 🗺️',
+  '👥 Main Characters 👥': '👥 主要人物 👥',
+  '📈 Plot Arc 📈': '📈 情节弧线 📈',
+  '🎯 Major Themes 🎯': '🎯 主要主题 🎯',
+  '🔮 Symbolism 🔮': '🔮 象征 🔮',
+  '💬 Notable Quotes 💬': '💬 名句 💬',
+  '🎨 Genre & Style 🎨': '🎨 类型与风格 🎨',
+  '💪 Why It Matters 💪': '💪 为何重要 💪',
+  '🌍 The World': '🌍 这个世界',
+  '🧭 The Journey': '🧭 旅程',
+  '📖 TELL STORY': '📖 讲故事',
+  '🥁 DRUM': '🥁 鼓','🎵 SING': '🎵 唱','🌬️ WIND': '🌬️ 风','🌲 BUSH': '🌲 林',
+  '🌿 FEED 🌿': '🌿 喂食 🌿',
+  '🌙 DREAM-O-METER': '🌙 梦境表',
+  '🔥 STORIES TOLD': '🔥 已讲故事',
+  '🎡 FATE WHEEL': '🎡 命运之轮',
+  '🦌 FEED THE MOOSE': '🦌 喂驼鹿',
+  '🎱 MARROW 8-BALL': '🎱 骨髓占卜',
+  '🔊 SOUNDBOARD': '🔊 声板',
+  '🦫 WHACK-A-RECRUITER': '🦫 打招募者',
+  '"WE\'RE STILL HERE." 🪶': '"我们仍在这里。" 🪶',
+  'Miigwetch. Thank you. 🙏': 'Miigwetch. 谢谢。 🙏'
+};
+let cnOn = false;
+const originalText = new WeakMap();
+function toggleChinese() {
+  cnOn = !cnOn;
+  document.body.classList.toggle('cn', cnOn);
+  const all = document.querySelectorAll('h1, h2, h3, p, li, button, .widget-head, .author, .subtitle, .quote, .quote-attr, .character, .ticker-inner, .counter, .ball-answer, .wheel-result, .click-count');
+  all.forEach(el => {
+    // store and translate text nodes only (preserve child elements)
+    el.childNodes.forEach(node => {
+      if (node.nodeType === 3) {
+        const raw = node.textContent.trim();
+        if (!raw) return;
+        if (cnOn) {
+          if (!originalText.has(node)) originalText.set(node, node.textContent);
+          if (cn[raw]) {
+            node.textContent = node.textContent.replace(raw, cn[raw]);
+          } else {
+            // garble untranslated text with random Chinese chars
+            let garbled = '';
+            for (let i = 0; i < Math.min(raw.length, 80); i++) {
+              const ch = raw[i];
+              if (ch === ' ' || /[\.\,\!\?\:\;\(\)\-\—\'\"]/.test(ch)) garbled += ch;
+              else if (Math.random() < 0.7) garbled += cnChars[Math.floor(Math.random()*cnChars.length)];
+              else garbled += ch;
+            }
+            node.textContent = node.textContent.replace(raw, garbled);
+          }
+        } else {
+          if (originalText.has(node)) node.textContent = originalText.get(node);
+        }
+      }
+    });
+  });
+  toast(cnOn ? '🐉 中文模式开启 · CHINESE MODE ON 🐉' : '🔤 English back');
+  playTone(cnOn ? 880 : 440);
+}
+
+/* ============ MATRIX RAIN ============ */
+let matrixOn = false;
+function toggleMatrix() {
+  matrixOn = !matrixOn;
+  document.body.classList.toggle('matrix', matrixOn);
+  const rain = document.getElementById('matrixRain');
+  if (matrixOn) {
+    rain.innerHTML = '';
+    const cols = Math.floor(window.innerWidth / 28);
+    for (let i = 0; i < cols; i++) {
+      const c = document.createElement('div');
+      c.className = 'matrix-col';
+      c.style.left = (i * 28) + 'px';
+      c.style.animationDuration = (4 + Math.random() * 8) + 's';
+      c.style.animationDelay = (Math.random() * 5) + 's';
+      let txt = '';
+      for (let j = 0; j < 25 + Math.random() * 20; j++) {
+        txt += cnChars[Math.floor(Math.random() * cnChars.length)];
+      }
+      c.textContent = txt;
+      rain.appendChild(c);
+    }
+    toast('🌧️ MATRIX RAIN 🌧️');
+  } else {
+    rain.innerHTML = '';
+    toast('☀️ Rain stopped');
+  }
+}
+
+/* ============ CLICK CHIP HELP ============ */
+function showClickHelp() {
+  toast(`🖱️ ${globalClicks} / 1000 clicks. Keep clicking for ASCENSION 🚀`, 4000);
+}
+
+/* Extend keyboard shortcuts */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key.toLowerCase() === 'x') toggleChinese();
+  else if (e.key.toLowerCase() === 'j') toggleMatrix();
+});
+
+/* Add CN-mode and matrix to typed-word eggs */
+wordEggs['china']  = () => toggleChinese();
+wordEggs['matrix'] = () => toggleMatrix();
+wordEggs['ascend'] = () => { for (let i = 0; i < 1000 - globalClicks; i++) { /* nope, you have to click */ } toast('😏 Nice try. Click it the hard way.'); };
+wordEggs['骨髓']   = () => { toggleChinese(); toast('🦴 你说出了魔法骨髓! 🦴'); };
+
+/* Welcome toast */
+setTimeout(() => toast('👋 Press ? for all secrets · CLICK 1000 TIMES for ASCENSION 🚀 · X for 中文', 7000), 1000);
+</script>
+
+</body>
+</html>
